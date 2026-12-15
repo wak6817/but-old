@@ -8,16 +8,20 @@ end
 
 local function dir_check()
     if not dir_exists(new.BDIR) then
-        print("needed dir(s) not found")
-        io.write("create? (y/n): ")
-        local c = io.read()
+        print("needed dir(s) not found: " .. new.BDIR)
+        io.write("create it? (y/n): ")
+        local c = string.lower(io.read())
 
         if c == 'y' then
             os.execute("mkdir -p '" .. new.BDIR .. "'")
+
+            -- There should probably be a check here but it's fine.
+            print("created dir(s): " .. new.BDIR)
         elseif c == 'n' then
-            print("exiting")
+            print("exiting...")
+            os.exit(0)
         else
-            print("err: write \'y\' or \'n\' in lowercase")
+            print("err: write \'y\' or \'n\'")
             dir_check()
             return
         end
