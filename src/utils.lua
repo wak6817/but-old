@@ -15,6 +15,16 @@ function utils.file_exists(path)
     end
 end
 
+function filter(t, pred)
+  local out = {}
+  for _, v in ipairs(t) do
+    if pred(v) then
+      out[#out + 1] = v  -- keeps a gap-free sequence
+    end
+  end
+  return out
+end
+
 -- Trim a string; remove leading and trailing whitespace.
 function utils.trim(s)
     return s:match("^%s*(.-)%s*$")
@@ -51,7 +61,9 @@ end
 
 -- Glob the backups dir — ~/but/backups/
 function utils.glob_backups()
-    return utils.glob(os.getenv("HOME") .. "/but/backups/")
+    local backups = utils.glob(os.getenv("HOME") .. "/but/backups/")
+    -- Filter out .DS_Store, . and ..
+    return filter(backups, function(b) return b ~= "." and b ~= ".." and b ~= ".DS_Store" end)
 end
 
 -- Check if a value x is in a table xs.
